@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профориентационная анкета — Педагогика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --primary:#6C5CE7;--primary-light:#A29BFE;--secondary:#00CEC9;
+            --accent:#FD79A8;--accent-warm:#FDCB6E;--bg:#0F0E17;--bg-card:#1A1926;
+            --text:#FFFFFE;--text-muted:#94A1B2;
+            --gradient-1:linear-gradient(135deg,#6C5CE7,#A29BFE);
+            --gradient-2:linear-gradient(135deg,#00CEC9,#55EFC4);
+            --gradient-hero:linear-gradient(135deg,#6C5CE7 0%,#A29BFE 30%,#00CEC9 70%,#55EFC4 100%);
+            --radius:20px;--radius-sm:12px;
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+        /* HERO */
+        .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(108,92,231,.15) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(0,206,201,.1) 0%,transparent 50%),radial-gradient(circle at 50% 80%,rgba(253,121,168,.08) 0%,transparent 40%);animation:bgPulse 8s ease-in-out infinite alternate}
+        @keyframes bgPulse{0%{transform:scale(1) rotate(0)}100%{transform:scale(1.1) rotate(3deg)}}
+        .hero-content{position:relative;z-index:1;max-width:800px}
+        .hero-badge{display:inline-block;padding:8px 20px;background:rgba(108,92,231,.2);border:1px solid rgba(108,92,231,.3);border-radius:50px;font-size:.85rem;font-weight:600;color:var(--primary-light);margin-bottom:1.5rem;letter-spacing:.5px}
+        .hero h1{font-family:'Nunito',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1rem;background:var(--gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero p{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-muted);max-width:600px;margin:0 auto 2.5rem}
+        .hero-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:var(--gradient-1);color:#fff;text-decoration:none;border-radius:50px;font-size:1.1rem;font-weight:700;border:none;cursor:pointer;transition:transform .3s,box-shadow .3s;box-shadow:0 4px 24px rgba(108,92,231,.4)}
+        .hero-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 8px 32px rgba(108,92,231,.6)}
+        .hero-btn svg{width:20px;height:20px;transition:transform .3s}
+        .hero-btn:hover svg{transform:translateX(4px)}
+        .scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-muted);font-size:.8rem;animation:bounce 2s infinite}
+        @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+        /* LAYOUT */
+        .container{max-width:900px;margin:0 auto;padding:0 1.5rem}
+
+        /* STICKY PROGRESS */
+        .progress-overview{padding:1rem 0;position:sticky;top:0;z-index:100;background:rgba(15,14,23,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05);display:none}
+        .progress-overview.visible{display:block}
+        .progress-bar-container{background:rgba(255,255,255,.06);border-radius:50px;height:12px;overflow:hidden}
+        .progress-bar-fill{height:100%;border-radius:50px;background:var(--gradient-hero);transition:width .6s cubic-bezier(.34,1.56,.64,1);position:relative}
+        .progress-bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:shimmer 2s infinite}
+        @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+        .progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+        .progress-label span{font-size:.85rem;font-weight:600;color:var(--text-muted)}
+        .progress-label .percent{font-size:1rem;font-weight:800;background:var(--gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+        /* SECTIONS */
+        .section{padding:4rem 0}
+        .section-header{display:flex;align-items:center;gap:16px;margin-bottom:2rem}
+        .section-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .section-icon.purple{background:rgba(108,92,231,.15)}
+        .section-icon.teal{background:rgba(0,206,201,.15)}
+        .section-icon.pink{background:rgba(253,121,168,.15)}
+        .section-icon.yellow{background:rgba(253,203,110,.15)}
+        .section-title{font-family:'Nunito',sans-serif;font-size:1.75rem;font-weight:800}
+        .section-subtitle{color:var(--text-muted);font-size:.9rem;margin-top:2px}
+
+        /* CARD */
+        .card{background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;transition:border-color .3s,box-shadow .3s}
+        .card:hover{border-color:rgba(108,92,231,.2);box-shadow:0 8px 32px rgba(108,92,231,.08)}
+
+        /* FORM */
+        .form-group{margin-bottom:1.5rem}
+        .form-group:last-child{margin-bottom:0}
+        .form-label{display:block;font-weight:600;font-size:.95rem;margin-bottom:8px}
+        .form-input,.other-input{width:100%;padding:14px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-sm);color:var(--text);font-size:1rem;font-family:'Inter',sans-serif;transition:border-color .3s,box-shadow .3s;outline:none}
+        .form-input:focus,.other-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(108,92,231,.2)}
+        .form-input::placeholder,.other-input::placeholder{color:rgba(255,255,255,.25)}
+
+        /* OTHER INPUT (expandable) */
+        .other-wrapper{overflow:hidden;max-height:0;opacity:0;transition:max-height .4s ease,opacity .3s ease,margin .3s ease;margin-top:0}
+        .other-wrapper.open{max-height:80px;opacity:1;margin-top:12px}
+        .other-input{font-size:.9rem;padding:12px 16px}
+
+        /* CHIPS */
+        .chips{display:flex;flex-wrap:wrap;gap:10px}
+        .chip{padding:10px 20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:50px;font-size:.9rem;font-weight:500;color:var(--text-muted);cursor:pointer;transition:all .3s;user-select:none}
+        .chip:hover{background:rgba(108,92,231,.1);border-color:rgba(108,92,231,.3);color:var(--text)}
+        .chip.selected{background:rgba(108,92,231,.2);border-color:var(--primary);color:var(--text);box-shadow:0 0 12px rgba(108,92,231,.2)}
+        .chip.selected.teal{background:rgba(0,206,201,.2);border-color:var(--secondary);box-shadow:0 0 12px rgba(0,206,201,.2)}
+        .chip.selected.pink{background:rgba(253,121,168,.2);border-color:var(--accent);box-shadow:0 0 12px rgba(253,121,168,.2)}
+        .chip.selected.yellow{background:rgba(253,203,110,.2);border-color:var(--accent-warm);box-shadow:0 0 12px rgba(253,203,110,.2)}
+
+        /* SKILL SLIDER */
+        .skill-item{margin-bottom:1.75rem}
+        .skill-item:last-child{margin-bottom:0}
+        .skill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+        .skill-name{font-weight:600;font-size:.95rem}
+        .skill-value{font-size:1.5rem;font-weight:800;min-width:40px;text-align:right}
+        .skill-value.purple{color:var(--primary-light)}
+        .skill-value.teal{color:var(--secondary)}
+        .slider-container{position:relative;height:44px;display:flex;align-items:center}
+        .slider-track{width:100%;height:8px;background:rgba(255,255,255,.06);border-radius:50px;position:relative}
+        .slider-fill{height:100%;border-radius:50px;transition:width .15s}
+        .slider-fill.purple{background:var(--gradient-1)}
+        .slider-fill.teal{background:var(--gradient-2)}
+        .slider-dots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 2px;pointer-events:none}
+        .slider-dot{width:4px;height:4px;background:rgba(255,255,255,.15);border-radius:50%}
+        input[type="range"]{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+        .slider-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:3px solid #fff;transition:left .15s,box-shadow .3s;pointer-events:none}
+        .slider-thumb.purple{background:var(--primary);box-shadow:0 0 16px rgba(108,92,231,.5)}
+        .slider-thumb.teal{background:var(--secondary);box-shadow:0 0 16px rgba(0,206,201,.5)}
+        .slider-labels{display:flex;justify-content:space-between;margin-top:4px;font-size:.75rem;color:var(--text-muted)}
+
+        .subsection-label{display:inline-block;padding:6px 14px;border-radius:8px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.25rem}
+        .subsection-label.purple{background:rgba(108,92,231,.15);color:var(--primary-light)}
+        .subsection-label.teal{background:rgba(0,206,201,.15);color:var(--secondary)}
+
+        /* RESULTS */
+        .results-section{padding:4rem 0 6rem}
+        .result-card{background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:2.5rem;text-align:center}
+        .result-circle{width:180px;height:180px;border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;position:relative}
+        .result-circle svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+        .result-circle circle{fill:none;stroke-width:6}
+        .result-circle .bg-circle{stroke:rgba(255,255,255,.06)}
+        .result-circle .progress-circle{stroke:url(#progressGradient);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.34,1.56,.64,1)}
+        .result-percent{font-family:'Nunito',sans-serif;font-size:3rem;font-weight:900;background:var(--gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
+        .result-title{font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:.5rem}
+        .result-description{color:var(--text-muted);max-width:600px;margin:0 auto 2rem;font-size:.95rem;line-height:1.7}
+        .result-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem}
+        .breakdown-item{background:rgba(255,255,255,.03);border-radius:var(--radius-sm);padding:1.25rem}
+        .breakdown-value{font-size:1.75rem;font-weight:800;margin-bottom:4px}
+        .breakdown-value.purple{color:var(--primary-light)}
+        .breakdown-value.teal{color:var(--secondary)}
+        .breakdown-value.pink{color:var(--accent)}
+        .breakdown-value.yellow{color:var(--accent-warm)}
+        .breakdown-label{font-size:.8rem;color:var(--text-muted);font-weight:500}
+
+        /* ANALYSIS BLOCKS */
+        .analysis-block{margin-top:1.5rem;padding:1.5rem;border-radius:var(--radius-sm);text-align:left}
+        .analysis-block h4{font-size:1rem;font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+        .analysis-block p,.analysis-block li{font-size:.9rem;color:var(--text-muted);line-height:1.7}
+        .analysis-block ul{list-style:none;padding:0;margin:.5rem 0}
+        .analysis-block li{padding:6px 0;padding-left:20px;position:relative}
+        .analysis-block li::before{content:'';position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%}
+
+        .analysis-skills{background:rgba(253,121,168,.06);border:1px solid rgba(253,121,168,.12)}
+        .analysis-skills h4{color:var(--accent)}
+        .analysis-skills li::before{background:var(--accent)}
+
+        .analysis-profile{background:rgba(108,92,231,.06);border:1px solid rgba(108,92,231,.12)}
+        .analysis-profile h4{color:var(--primary-light)}
+
+        .analysis-rec{background:rgba(0,206,201,.06);border:1px solid rgba(0,206,201,.12)}
+        .analysis-rec h4{color:var(--secondary)}
+        .analysis-rec li::before{background:var(--secondary)}
+
+        .analysis-other{background:rgba(253,203,110,.06);border:1px solid rgba(253,203,110,.12)}
+        .analysis-other h4{color:var(--accent-warm)}
+        .analysis-other p{color:var(--text-muted)}
+
+        /* GENERATE BUTTON */
+        .generate-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px;background:var(--gradient-1);color:#fff;border:none;border-radius:var(--radius-sm);font-size:1.1rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:transform .3s,box-shadow .3s;box-shadow:0 4px 24px rgba(108,92,231,.3);margin-top:1rem}
+        .generate-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(108,92,231,.5)}
+        .generate-btn:active{transform:translateY(0)}
+
+        footer{text-align:center;padding:2rem;color:var(--text-muted);font-size:.8rem;border-top:1px solid rgba(255,255,255,.05)}
+        .fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+        .fade-up.visible{opacity:1;transform:translateY(0)}
+
+        @media(max-width:640px){
+            .card{padding:1.5rem}
+            .section{padding:2.5rem 0}
+            .result-circle{width:140px;height:140px}
+            .result-percent{font-size:2.2rem}
+            .result-breakdown{grid-template-columns:1fr 1fr}
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Профориентация в педагогике</div>
+        <h1>Профориентационная анкета</h1>
+        <p>Узнай свой педагогический профиль, оцени навыки и&nbsp;построй свой путь в&nbsp;мир образования. Это займёт всего 3&nbsp;минуты.</p>
+        <a href="#profile" class="hero-btn">
+            Начать
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+    </div>
+    <div class="scroll-indicator">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    </div>
+</section>
+
+<!-- STICKY PROGRESS -->
+<div class="progress-overview" id="progressBar">
+    <div class="container">
+        <div class="progress-label">
+            <span>Прогресс заполнения</span>
+            <span class="percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+        </div>
+    </div>
+</div>
+
+<main class="container">
+
+    <!-- BLOCK 1: PROFILE -->
+    <section class="section fade-up" id="profile">
+        <div class="section-header">
+            <div class="section-icon purple">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+            </div>
+            <div>
+                <div class="section-title">Профиль ученика</div>
+                <div class="section-subtitle">Расскажи немного о себе</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="form-group">
+                <label class="form-label" for="name">Имя</label>
+                <input class="form-input" type="text" id="name" placeholder="Как тебя зовут?">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="age">Возраст / класс</label>
+                <input class="form-input" type="text" id="age" placeholder="Например: 16 лет, 10 класс">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Интересы</label>
+                <div class="chips" data-field="interests">
+                    <div class="chip" data-value="Работа с подростками">Работа с подростками</div>
+                    <div class="chip" data-value="Методика преподавания математики">Методика преподавания математики</div>
+                    <div class="chip" data-value="Творческие кружки">Творческие кружки</div>
+                    <div class="chip other-chip" data-value="other">Другое</div>
+                </div>
+                <div class="other-wrapper" id="other-interests-wrap">
+                    <input class="other-input" type="text" id="other-interests" placeholder="Напиши свой вариант..." data-other="interests">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 2: VALUES -->
+    <section class="section fade-up" id="values">
+        <div class="section-header">
+            <div class="section-icon teal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00CEC9" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+                <div class="section-title">Профессиональные ценности</div>
+                <div class="section-subtitle">Что для тебя важно в профессии?</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="chips" data-field="values">
+                <div class="chip teal" data-value="Возможность помогать детям">Возможность помогать детям</div>
+                <div class="chip teal" data-value="Творческая реализация">Творческая реализация</div>
+                <div class="chip teal" data-value="Стабильность">Стабильность</div>
+                <div class="chip teal" data-value="Социальная значимость">Социальная значимость</div>
+                <div class="chip teal other-chip" data-value="other">Другое</div>
+            </div>
+            <div class="other-wrapper" id="other-values-wrap">
+                <input class="other-input" type="text" id="other-values" placeholder="Что ещё для тебя важно? Например: люблю играть в игры..." data-other="values">
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 3: SKILLS -->
+    <section class="section fade-up" id="skills">
+        <div class="section-header">
+            <div class="section-icon pink">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FD79A8" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div>
+                <div class="section-title">Карта навыков</div>
+                <div class="section-subtitle">Оцени каждый навык от 1 до 10</div>
+            </div>
+        </div>
+
+        <!-- Hard Skills -->
+        <div class="card">
+            <div class="subsection-label purple">Hard Skills</div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Планирование урока</span>
+                    <span class="skill-value purple" id="val-plan">1</span>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track"><div class="slider-fill purple" id="fill-plan" style="width:0%"></div><div class="slider-dots"><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span></div></div>
+                    <div class="slider-thumb purple" id="thumb-plan" style="left:0%"></div>
+                    <input type="range" min="1" max="10" value="1" data-skill="plan" data-color="purple">
+                </div>
+                <div class="slider-labels"><span>1</span><span>10</span></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Проведение занятий</span>
+                    <span class="skill-value purple" id="val-teach">1</span>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track"><div class="slider-fill purple" id="fill-teach" style="width:0%"></div><div class="slider-dots"><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span></div></div>
+                    <div class="slider-thumb purple" id="thumb-teach" style="left:0%"></div>
+                    <input type="range" min="1" max="10" value="1" data-skill="teach" data-color="purple">
+                </div>
+                <div class="slider-labels"><span>1</span><span>10</span></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Работа с методическими материалами</span>
+                    <span class="skill-value purple" id="val-method">1</span>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track"><div class="slider-fill purple" id="fill-method" style="width:0%"></div><div class="slider-dots"><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span></div></div>
+                    <div class="slider-thumb purple" id="thumb-method" style="left:0%"></div>
+                    <input type="range" min="1" max="10" value="1" data-skill="method" data-color="purple">
+                </div>
+                <div class="slider-labels"><span>1</span><span>10</span></div>
+            </div>
+        </div>
+
+        <!-- Soft Skills -->
+        <div class="card">
+            <div class="subsection-label teal">Soft Skills</div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Коммуникация</span>
+                    <span class="skill-value teal" id="val-comm">1</span>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track"><div class="slider-fill teal" id="fill-comm" style="width:0%"></div><div class="slider-dots"><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span></div></div>
+                    <div class="slider-thumb teal" id="thumb-comm" style="left:0%"></div>
+                    <input type="range" min="1" max="10" value="1" data-skill="comm" data-color="teal">
+                </div>
+                <div class="slider-labels"><span>1</span><span>10</span></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name">Эмпатия</span>
+                    <span class="skill-value teal" id="val-empathy">1</span>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track"><div class="slider-fill teal" id="fill-empathy" style="width:0%"></div><div class="slider-dots"><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span></div></div>
+                    <div class="slider-thumb teal" id="thumb-empathy" style="left:0%"></div>
+                    <input type="range" min="1" max="10" value="1" data-skill="empathy" data-color="teal">
+                </div>
+                <div class="slider-labels"><span>1</span><span>10</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 4: EXPERIENCE -->
+    <section class="section fade-up" id="experience">
+        <div class="section-header">
+            <div class="section-icon yellow">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FDCB6E" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+                <div class="section-title">Опыт и достижения</div>
+                <div class="section-subtitle">Что ты уже пробовал(а)?</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="chips" data-field="experience">
+                <div class="chip yellow" data-value="Проведение мини-уроков">Проведение мини-уроков</div>
+                <div class="chip yellow" data-value="Курсы педагогики">Курсы педагогики</div>
+                <div class="chip yellow" data-value="Волонтёрство">Волонтёрство</div>
+                <div class="chip yellow other-chip" data-value="other">Другое</div>
+            </div>
+            <div class="other-wrapper" id="other-experience-wrap">
+                <input class="other-input" type="text" id="other-experience" placeholder="Расскажи о своём опыте..." data-other="experience">
+            </div>
+        </div>
+    </section>
+
+    <!-- GENERATE -->
+    <section class="section fade-up">
+        <button class="generate-btn" onclick="generateResult()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+            Узнать мой педагогический профиль
+        </button>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results-section fade-up" id="results" style="display:none;">
+        <div class="result-card">
+            <div class="result-circle">
+                <svg viewBox="0 0 180 180">
+                    <defs>
+                        <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#6C5CE7"/>
+                            <stop offset="50%" stop-color="#00CEC9"/>
+                            <stop offset="100%" stop-color="#55EFC4"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="bg-circle" cx="90" cy="90" r="82"/>
+                    <circle class="progress-circle" id="resultCircle" cx="90" cy="90" r="82" stroke-dasharray="515.22" stroke-dashoffset="515.22"/>
+                </svg>
+                <span class="result-percent" id="resultPercent">0%</span>
+            </div>
+
+            <h3 class="result-title" id="resultTitle"></h3>
+            <p class="result-description" id="resultDesc"></p>
+
+            <div class="result-breakdown">
+                <div class="breakdown-item">
+                    <div class="breakdown-value purple" id="bdHard">&mdash;</div>
+                    <div class="breakdown-label">Hard Skills</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-value teal" id="bdSoft">&mdash;</div>
+                    <div class="breakdown-label">Soft Skills</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-value pink" id="bdValues">&mdash;</div>
+                    <div class="breakdown-label">Ценности</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-value yellow" id="bdExp">&mdash;</div>
+                    <div class="breakdown-label">Опыт</div>
+                </div>
+            </div>
+
+            <!-- Deep skills analysis -->
+            <div class="analysis-block analysis-skills" id="analysisSkills"></div>
+
+            <!-- Profile interpretation -->
+            <div class="analysis-block analysis-profile" id="analysisProfile"></div>
+
+            <!-- "Other" fields analysis -->
+            <div class="analysis-block analysis-other" id="analysisOther" style="display:none"></div>
+
+            <!-- Recommendations -->
+            <div class="analysis-block analysis-rec" id="analysisRec"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer>Профориентационная анкета &mdash; инструмент профессионального самоопределения в сфере педагогики</footer>
+
+<script>
+// ===== CHIPS =====
+document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        chip.classList.toggle('selected');
+
+        // Toggle "other" input visibility
+        if (chip.classList.contains('other-chip')) {
+            const field = chip.closest('.card').querySelector('.other-wrapper');
+            if (field) field.classList.toggle('open', chip.classList.contains('selected'));
+        }
+        updateProgress();
+    });
+});
+
+// "Other" inputs also trigger progress
+document.querySelectorAll('.other-input').forEach(inp => {
+    inp.addEventListener('input', updateProgress);
+});
+
+// ===== SLIDERS =====
+document.querySelectorAll('input[type="range"]').forEach(slider => {
+    const skill = slider.dataset.skill;
+    const update = () => {
+        const val = parseInt(slider.value);
+        const pct = ((val - 1) / 9) * 100;
+        document.getElementById(`val-${skill}`).textContent  = val;
+        document.getElementById(`fill-${skill}`).style.width = pct + '%';
+        document.getElementById(`thumb-${skill}`).style.left = pct + '%';
+        updateProgress();
+    };
+    slider.addEventListener('input', update);
+    update();
+});
+
+document.querySelectorAll('.form-input').forEach(i => i.addEventListener('input', updateProgress));
+
+// ===== PROGRESS =====
+function updateProgress() {
+    let f = 0;
+    if (document.getElementById('name').value.trim()) f += 10;
+    if (document.getElementById('age').value.trim()) f += 10;
+    if (getSelectedChips('interests').length > 0) f += 15;
+    if (getSelectedChips('values').length > 0) f += 15;
+    const sliders = document.querySelectorAll('input[type="range"]');
+    const ps = 40 / sliders.length;
+    sliders.forEach(s => { if (parseInt(s.value) > 1) f += ps; });
+    if (getSelectedChips('experience').length > 0) f += 10;
+    document.getElementById('progressFill').style.width = Math.round(f) + '%';
+    document.getElementById('progressPercent').textContent = Math.round(f) + '%';
+}
+
+function getSelectedChips(field) {
+    const chips = [...document.querySelectorAll(`[data-field="${field}"] .chip.selected`)];
+    const values = chips.filter(c => c.dataset.value !== 'other').map(c => c.dataset.value);
+    const otherInput = document.getElementById(`other-${field}`);
+    if (otherInput && otherInput.value.trim()) values.push(otherInput.value.trim());
+    return values;
+}
+
+// ===== STICKY BAR =====
+const progressBarEl = document.getElementById('progressBar');
+new IntersectionObserver(entries => {
+    entries.forEach(e => progressBarEl.classList.toggle('visible', !e.isIntersecting));
+}, {threshold: 0.1}).observe(document.querySelector('.hero'));
+
+// ===== FADE-UP =====
+const fadeObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.15});
+document.querySelectorAll('.fade-up').forEach(el => fadeObs.observe(el));
+
+// ===== DEEP ANALYSIS ENGINE =====
+function getSkillLevel(val) {
+    if (val <= 3)  return { label: 'начальный', emoji: '', desc: 'Ты только начинаешь осваивать этот навык. Это абсолютно нормально — все с чего-то начинают.' };
+    if (val <= 5)  return { label: 'базовый',   emoji: '', desc: 'У тебя есть базовое понимание, но нужна практика для уверенного владения.' };
+    if (val <= 7)  return { label: 'уверенный', emoji: '', desc: 'Ты уже хорошо владеешь этим навыком. Осталось отточить его до совершенства.' };
+    return { label: 'продвинутый', emoji: '', desc: 'Отличный уровень! Этот навык — твоя сильная сторона.' };
+}
+
+function analyzeSkillBalance(hard, soft) {
+    const diff = hard - soft;
+    if (Math.abs(diff) <= 1) return 'У тебя гармоничный баланс между техническими и личностными навыками — это идеальная основа для педагога, который умеет и планировать, и находить общий язык с учениками.';
+    if (diff > 1) return 'Твои технические навыки (планирование, методика) развиты сильнее, чем коммуникативные. В педагогике важно уметь не только структурировать материал, но и чувствовать настроение группы, устанавливать контакт. Рекомендуем больше практиковаться в живом общении с детьми.';
+    return 'Твои коммуникативные навыки опережают технические. Это хорошая база — ты умеешь общаться и чувствовать других. Теперь стоит подтянуть навыки планирования и работу с методиками, чтобы подкрепить общение структурным содержанием.';
+}
+
+function analyzeSkillDetail(name, val) {
+    const level = getSkillLevel(val);
+    let advice = '';
+    if (name === 'plan') {
+        if (val <= 3) advice = 'Начни с простого: попробуй составить план урока по любимому предмету на 30 минут. Раздели его на вступление, основную часть и закрепление.';
+        else if (val <= 5) advice = 'Попробуй планировать не только содержание, но и хронометраж — сколько минут на каждый этап. Это поможет чувствовать ритм урока.';
+        else if (val <= 7) advice = 'Усложняй задачу: спланируй урок с дифференцированными заданиями для разных уровней учеников. Это навык, который ценят в школах.';
+        else advice = 'Ты сильно продвинулся в планировании. Следующий уровень — создание серии связанных уроков (тематическое планирование на неделю).';
+    } else if (name === 'teach') {
+        if (val <= 3) advice = 'Начни с малого: объясни новую тему другу или младшему члену семьи. Обрати внимание, какие вопросы задают — это поможет понять, где нужно быть понятнее.';
+        else if (val <= 5) advice = 'Попробуй провести 15-минутный мини-урок для группы из 3-5 человек. Следи за их вниманием — если теряют интерес, меняй формат (вопросы, задания, примеры).';
+        else if (val <= 7) advice = 'Ты уже умеешь вести занятие. Работай над управлением вниманием: чередование активностей, работа с разными типами восприятия (визуалы, аудиалы, кинестетики).';
+        else advice = 'Сильная сторона! Попробуй себя в нестандартных форматах: мастер-класс, деловая игра, дебаты. Это расширит твой педагогический арсенал.';
+    } else if (name === 'method') {
+        if (val <= 3) advice = 'Зайди на сайты с открытыми образовательными ресурсами и попробуй разобрать пару готовых конспектов уроков. Обрати внимание на структуру.';
+        else if (val <= 5) advice = 'Попробуй адаптировать готовый методический материал — добавить свои примеры, упростить формулировки. Это первый шаг к авторской методике.';
+        else if (val <= 7) advice = 'Ты уже уверенно работаешь с материалами. Попробуй создать собственный раздаточный материал или рабочий лист для ученика.';
+        else advice = 'Отличный уровень! Ты можешь не только использовать, но и критически оценивать методические материалы. Попробуй написать методическую рекомендацию для других.';
+    } else if (name === 'comm') {
+        if (val <= 3) advice = 'Коммуникация — навык, который можно прокачать. Попробуй больше выступать перед людьми: ответы у доски, участие в обсуждениях, модерация разговоров.';
+        else if (val <= 5) advice = 'У тебя есть основы. Обрати внимание на активное слушание: задавай уточняющие вопросы, перефразируй сказанное собеседником.';
+        else if (val <= 7) advice = 'Ты хорошо общаешься. Следующий уровень — умение работать с конфликтами и сопротивлением, объяснять сложное простым языком.';
+        else advice = 'Коммуникация — твоя суперсила. Ты можешь стать отличным наставником или классным руководителем, который умеет услышать каждого.';
+    } else if (name === 'empathy') {
+        if (val <= 3) advice = 'Эмпатия развивается через практику. Попробуй упражнение: в диалоге старайся понять, что чувствует собеседник, прежде чем отвечать.';
+        else if (val <= 5) advice = 'Ты умеешь замечать чувства других. Следующий шаг — научиться адаптировать своё поведение в зависимости от эмоционального состояния ученика.';
+        else if (val <= 7) advice = 'Высокая эмпатия — важное качество педагога. Учись также заботиться о себе, чтобы сопереживание не приводило к выгоранию.';
+        else advice = 'Ты очень чуткий человек. Это редкое и ценное качество для педагога. Ученики будут чувствовать, что ты их понимаешь — а это фундамент доверия.';
+    }
+    return { level: level.label, advice };
+}
+
+function analyzeOtherInputs(interests, values, experience) {
+    const parts = [];
+
+    if (interests) {
+        const lower = interests.toLowerCase();
+        let interpretation = '';
+        if (lower.includes('игр') || lower.includes('гейм') || lower.includes('компьютер'))
+            interpretation = `Ты упомянул(а) "${interests}" в интересах. Это ценно! Геймификация — один из самых востребованных трендов в современной педагогике. Знание игровых механик поможет тебе делать уроки увлекательными. Педагоги, которые используют элементы игр в обучении, добиваются высокой вовлечённости учеников.`;
+        else if (lower.includes('спорт') || lower.includes('физ') || lower.includes('тренир'))
+            interpretation = `Ты указал(а) "${interests}". Спорт и физическая активность — отличный фундамент для педагогики. Навыки тренера (мотивация, дисциплина, работа с группой) напрямую переносятся в класс.`;
+        else if (lower.includes('музык') || lower.includes('рисов') || lower.includes('искусств') || lower.includes('танц'))
+            interpretation = `"${interests}" — прекрасно! Творческий бэкграунд делает педагога более гибким и изобретательным. Ты сможешь использовать арт-методики в обучении и создавать уникальную атмосферу на занятиях.`;
+        else if (lower.includes('програм') || lower.includes('код') || lower.includes('IT') || lower.includes('технолог'))
+            interpretation = `"${interests}" — мощное преимущество. Цифровая грамотность — один из ключевых навыков современного педагога. Ты сможешь внедрять EdTech-инструменты и делать образование технологичным.`;
+        else if (lower.includes('психолог') || lower.includes('помощь') || lower.includes('люди'))
+            interpretation = `"${interests}" говорит о твоей ориентации на человека. Это идеальная мотивация для педагогической деятельности — стремление понимать и поддерживать других.`;
+        else
+            interpretation = `Ты указал(а) "${interests}" как свой интерес. Это индивидуальная черта, которая может стать твоим уникальным преимуществом как педагога. Подумай, как связать этот интерес с преподаванием — возможно, именно он сделает твои уроки непохожими на другие.`;
+        parts.push(interpretation);
+    }
+
+    if (values) {
+        const lower = values.toLowerCase();
+        let interpretation = '';
+        if (lower.includes('игр') || lower.includes('развлеч') || lower.includes('весел'))
+            interpretation = `В ценностях ты написал(а) "${values}". Стремление к увлекательному процессу — отличная основа для педагога! Лучшие учителя те, кто умеет сделать обучение интересным. Твоя задача — найти баланс между весельем и образовательными целями. Геймифицированное обучение — твой путь.`;
+        else if (lower.includes('деньг') || lower.includes('зарплат') || lower.includes('доход'))
+            interpretation = `Ты упомянул(а) "${values}". Финансовая мотивация — это нормально и честно. В педагогике есть разные траектории: репетиторство, частные школы, методическая работа, EdTech-стартапы — многие из них хорошо оплачиваются.`;
+        else if (lower.includes('свобод') || lower.includes('график') || lower.includes('время'))
+            interpretation = `"${values}" — важная ценность. Педагогика может дать гибкость: летние каникулы, возможность совмещать с другими проектами, репетиторство с собственным расписанием.`;
+        else if (lower.includes('призван') || lower.includes('смысл') || lower.includes('мисси'))
+            interpretation = `"${values}" — это говорит о глубокой внутренней мотивации. Педагоги с таким ценностным фундаментом обычно становятся теми учителями, которых ученики помнят всю жизнь.`;
+        else
+            interpretation = `Ты написал(а) "${values}" как важную ценность. Это уникальный мотиватор, который стоит осознать и развивать. Попробуй проанализировать: как эта ценность может проявляться в педагогической работе? Ответ на этот вопрос поможет найти свою нишу.`;
+        parts.push(interpretation);
+    }
+
+    if (experience) {
+        const lower = experience.toLowerCase();
+        let interpretation = '';
+        if (lower.includes('репетитор') || lower.includes('занятия') || lower.includes('уроки'))
+            interpretation = `Опыт "${experience}" — это уже реальная педагогическая практика! Именно такой опыт ценится при поступлении на педагогические программы и формирует практические навыки.`;
+        else if (lower.includes('лагер') || lower.includes('вожат'))
+            interpretation = `"${experience}" — мощный опыт! Работа с группой детей в неформальной обстановке развивает навыки, которые не получишь в учебнике: лидерство, гибкость, управление конфликтами.`;
+        else if (lower.includes('бло') || lower.includes('видео') || lower.includes('контент') || lower.includes('тикток'))
+            interpretation = `"${experience}" — современный и актуальный опыт. Создание образовательного контента — это навык, который всё больше востребован в педагогике. Ты уже умеешь объяснять и привлекать внимание!`;
+        else
+            interpretation = `Ты упомянул(а) "${experience}". Любой опыт, связанный с взаимодействием с людьми или передачей знаний, — это кирпичик в фундаменте твоего педагогического профиля.`;
+        parts.push(interpretation);
+    }
+
+    return parts;
+}
+
+// ===== SKILL NAMES =====
+const SKILL_LABELS = {
+    plan: 'Планирование урока',
+    teach: 'Проведение занятий',
+    method: 'Работа с методическими материалами',
+    comm: 'Коммуникация',
+    empathy: 'Эмпатия'
+};
+
+// ===== GENERATE =====
+function generateResult() {
+    const name = document.getElementById('name').value.trim() || 'Друг';
+
+    // Gather data
+    const skills = {};
+    ['plan','teach','method','comm','empathy'].forEach(s => {
+        skills[s] = parseInt(document.querySelector(`[data-skill="${s}"]`).value);
+    });
+
+    const hardScores = [skills.plan, skills.teach, skills.method];
+    const softScores = [skills.comm, skills.empathy];
+    const hardAvg = hardScores.reduce((a,b)=>a+b,0) / hardScores.length;
+    const softAvg = softScores.reduce((a,b)=>a+b,0) / softScores.length;
+    const allSkillsAvg = (hardAvg * 3 + softAvg * 2) / 5;
+
+    const selectedValues = getSelectedChips('values');
+    const selectedExp = getSelectedChips('experience');
+    const selectedInterests = getSelectedChips('interests');
+
+    const valuesCount = selectedValues.length;
+    const expCount = selectedExp.length;
+    const valuesScore = (valuesCount / 5) * 10;  // 5 because "other" can be selected too
+    const expScore = (expCount / 5) * 10;
+
+    const overall = hardAvg*0.3 + softAvg*0.3 + Math.min(valuesScore,10)*0.2 + Math.min(expScore,10)*0.2;
+    const overallPct = Math.min(Math.round((overall/10)*100), 100);
+
+    // Show results
+    const resultsEl = document.getElementById('results');
+    resultsEl.style.display = 'block';
+    setTimeout(() => resultsEl.scrollIntoView({behavior:'smooth',block:'start'}), 100);
+
+    // Circle
+    const circumference = 515.22;
+    document.getElementById('resultCircle').style.strokeDashoffset = circumference - (overallPct/100)*circumference;
+    document.getElementById('resultPercent').textContent = overallPct + '%';
+
+    // Breakdown
+    document.getElementById('bdHard').textContent = hardAvg.toFixed(1) + ' / 10';
+    document.getElementById('bdSoft').textContent = softAvg.toFixed(1) + ' / 10';
+    document.getElementById('bdValues').textContent = valuesCount + ' выбр.';
+    document.getElementById('bdExp').textContent = expCount + ' выбр.';
+
+    // ===== DEEP SKILL ANALYSIS (Block 3 focused) =====
+    let skillsHTML = '<h4>Детальный анализ навыков</h4>';
+
+    // Individual skills
+    skillsHTML += '<ul>';
+    ['plan','teach','method','comm','empathy'].forEach(s => {
+        const detail = analyzeSkillDetail(s, skills[s]);
+        const isHard = ['plan','teach','method'].includes(s);
+        skillsHTML += `<li><strong>${SKILL_LABELS[s]}</strong> — ${skills[s]}/10 (${detail.level})<br><span style="color:var(--text-muted)">${detail.advice}</span></li>`;
+    });
+    skillsHTML += '</ul>';
+
+    // Balance analysis
+    skillsHTML += `<p style="margin-top:1rem"><strong>Баланс навыков:</strong> ${analyzeSkillBalance(hardAvg, softAvg)}</p>`;
+
+    // Strongest and weakest
+    const allSkills = Object.entries(skills).sort((a,b) => b[1] - a[1]);
+    const strongest = allSkills[0];
+    const weakest = allSkills[allSkills.length - 1];
+
+    if (strongest[1] !== weakest[1]) {
+        skillsHTML += `<p style="margin-top:.75rem"><strong>Твоя суперсила:</strong> ${SKILL_LABELS[strongest[0]]} (${strongest[1]}/10). Используй это как фундамент — стройся от сильных сторон.</p>`;
+        skillsHTML += `<p style="margin-top:.5rem"><strong>Зона роста:</strong> ${SKILL_LABELS[weakest[0]]} (${weakest[1]}/10). Именно сюда стоит направить усилия в первую очередь.</p>`;
+    }
+
+    document.getElementById('analysisSkills').innerHTML = skillsHTML;
+
+    // ===== PROFILE INTERPRETATION =====
+    let profileHTML = '<h4>Интерпретация профиля</h4>';
+
+    let profileType = '';
+    if (hardAvg >= 7 && softAvg >= 7) {
+        profileType = `${name}, у тебя профиль <strong>«Универсальный педагог»</strong>. Ты одинаково хорошо владеешь и техническими, и коммуникативными навыками. Такие педагоги способны работать в любом формате: от классического урока до проектной и исследовательской деятельности. Это редкое и ценное сочетание.`;
+    } else if (hardAvg >= 7 && softAvg < 5) {
+        profileType = `${name}, у тебя профиль <strong>«Методист-аналитик»</strong>. Ты сильный в структурировании, планировании и работе с материалами. Тебе подойдут роли, связанные с разработкой учебных программ, созданием методических пособий, работой в EdTech. Параллельно стоит развивать «мягкие» навыки для непосредственной работы с учениками.`;
+    } else if (softAvg >= 7 && hardAvg < 5) {
+        profileType = `${name}, у тебя профиль <strong>«Педагог-наставник»</strong>. Ты прирождённый коммуникатор и эмпат. Ученики будут тянуться к тебе как к человеку, который понимает и поддерживает. Тебе подойдёт работа классным руководителем, психологом, тьютором. Подтяни методическую базу — и ты станешь полноценным педагогом.`;
+    } else if (allSkillsAvg >= 5) {
+        profileType = `${name}, у тебя профиль <strong>«Растущий педагог»</strong>. Ты уже уверенно движешься в сторону педагогики — есть хорошая база в нескольких областях. Сейчас ключевое — выбрать приоритетное направление и углублять его.`;
+    } else {
+        profileType = `${name}, у тебя профиль <strong>«Исследователь»</strong>. Ты пока в начале пути — и это прекрасное время для экспериментов. Пробуй разное: проведи урок, поучаствуй в образовательном проекте, запишись на курсы. Практика покажет, что тебе ближе.`;
+    }
+
+    profileHTML += `<p>${profileType}</p>`;
+
+    // Values insight
+    if (selectedValues.length > 0) {
+        profileHTML += `<p style="margin-top:1rem"><strong>Ценностный фундамент:</strong> ${selectedValues.join(', ')}. `;
+        if (selectedValues.some(v => v.toLowerCase().includes('помогать')))
+            profileHTML += 'Стремление помогать — базовая мотивация для педагогики. Это будет поддерживать тебя в трудные моменты.';
+        else if (selectedValues.some(v => v.toLowerCase().includes('творческ')))
+            profileHTML += 'Творческая реализация через педагогику — это авторские методики, нестандартные уроки и постоянный поиск нового.';
+        else if (selectedValues.some(v => v.toLowerCase().includes('стабильн')))
+            profileHTML += 'Педагогика действительно даёт стабильность: госгарантии, пенсионные льготы, длинный отпуск, понятная карьерная лестница.';
+        else
+            profileHTML += 'Это формирует твою уникальную мотивацию — опирайся на неё при выборе специализации.';
+        profileHTML += '</p>';
+    }
+
+    document.getElementById('analysisProfile').innerHTML = profileHTML;
+
+    // ===== "OTHER" FIELDS ANALYSIS =====
+    const otherInterests = document.getElementById('other-interests').value.trim();
+    const otherValues = document.getElementById('other-values').value.trim();
+    const otherExp = document.getElementById('other-experience').value.trim();
+    const otherAnalysis = analyzeOtherInputs(otherInterests, otherValues, otherExp);
+
+    const analysisOtherEl = document.getElementById('analysisOther');
+    if (otherAnalysis.length > 0) {
+        analysisOtherEl.style.display = 'block';
+        analysisOtherEl.innerHTML = `<h4>Анализ твоих ответов «Другое»</h4>${otherAnalysis.map(p => `<p style="margin-bottom:.75rem">${p}</p>`).join('')}`;
+    } else {
+        analysisOtherEl.style.display = 'none';
+    }
+
+    // ===== RECOMMENDATIONS =====
+    let recHTML = '<h4>Персональные рекомендации</h4><ul>';
+
+    // Based on overall level
+    if (overallPct >= 70) {
+        recHTML += '<li><strong>Практика:</strong> Ты готов(а) к реальной педагогической практике. Найди возможность стажировки в школе, образовательном центре или на летних программах.</li>';
+        recHTML += '<li><strong>Образование:</strong> Обрати внимание на профильные педагогические программы (бакалавриат, колледж). Твой уровень позволяет целенаправленно готовиться к поступлению.</li>';
+        recHTML += '<li><strong>Портфолио:</strong> Начни собирать педагогическое портфолио: отзывы, конспекты уроков, сертификаты. Это пригодится при поступлении и трудоустройстве.</li>';
+    } else if (overallPct >= 40) {
+        recHTML += '<li><strong>Пробуй:</strong> Проведи мини-урок для друзей или младших по любимой теме. Почувствуй, нравится ли тебе этот процесс.</li>';
+        recHTML += '<li><strong>Учись:</strong> Пройди бесплатные онлайн-курсы по основам педагогики. Это поможет структурировать знания и поднять уверенность.</li>';
+        recHTML += '<li><strong>Волонтёрство:</strong> Запишись волонтёром в образовательный проект — это мягкий вход в педагогику без лишнего давления.</li>';
+    } else {
+        recHTML += '<li><strong>Наблюдай:</strong> Обрати внимание на учителей вокруг тебя. Что тебе нравится в их работе? Что бы ты сделал(а) по-другому?</li>';
+        recHTML += '<li><strong>Пробуй объяснять:</strong> Попробуй объяснить сложную тему однокласснику. Если тебе понравится — это хороший знак.</li>';
+        recHTML += '<li><strong>Изучай:</strong> Почитай или посмотри видео о современных педагогах и образовательных проектах — возможно, ты найдёшь вдохновение.</li>';
+    }
+
+    // Skill-specific recommendations
+    if (skills.plan <= 3) recHTML += '<li><strong>Планирование:</strong> Скачай шаблон технологической карты урока и попробуй заполнить его — это базовый навык педагога.</li>';
+    if (skills.comm <= 3) recHTML += '<li><strong>Коммуникация:</strong> Попробуй участвовать в дискуссионных клубах или дебатах — это отлично прокачивает навык общения.</li>';
+    if (skills.empathy <= 3) recHTML += '<li><strong>Эмпатия:</strong> Читай художественную литературу и смотри фильмы с вниманием к чувствам персонажей — это развивает эмоциональный интеллект.</li>';
+
+    // Experience-based
+    if (expCount === 0) recHTML += '<li><strong>Опыт:</strong> У тебя пока нет отмеченного опыта — и это нормально. Начни с любого шага: волонтёрство, помощь на уроке, репетиторство.</li>';
+
+    recHTML += '</ul>';
+
+    document.getElementById('analysisRec').innerHTML = recHTML;
+
+    // ===== TITLE & DESCRIPTION =====
+    let title, desc;
+    if (overallPct >= 70) {
+        title = `${name}, ты на верном пути!`;
+        desc = 'У тебя сильный педагогический профиль с развитыми навыками и чёткими ценностями. Твоя готовность к педагогической деятельности значительно выше среднего. Ниже — подробный разбор каждого навыка и персональные рекомендации.';
+    } else if (overallPct >= 40) {
+        title = `${name}, отличное начало!`;
+        desc = 'Ты уже движешься в сторону педагогики, и у тебя есть на чём строить. Некоторые навыки требуют внимания, но фундамент заложен. Изучи подробный анализ ниже — он поможет понять, куда направить усилия.';
+    } else {
+        title = `${name}, всё впереди!`;
+        desc = 'Ты только начинаешь исследовать педагогику как возможную профессию — и это ценный первый шаг. Ниже ты найдёшь детальный разбор своих навыков и конкретные шаги, которые помогут двигаться дальше.';
+    }
+
+    document.getElementById('resultTitle').textContent = title;
+    document.getElementById('resultDesc').textContent = desc;
+}
+</script>
+
+</body>
+</html>
